@@ -2,7 +2,7 @@
 """Improve a skill description based on eval results.
 
 Takes eval results (from run_eval.py) and generates an improved description
-using Claude with extended thinking.
+using Claude with adaptive thinking.
 """
 
 import argparse
@@ -115,10 +115,8 @@ Please respond with only the new description text in <new_description> tags, not
     response = client.messages.create(
         model=model,
         max_tokens=16000,
-        thinking={
-            "type": "enabled",
-            "budget_tokens": 10000,
-        },
+        thinking={"type": "adaptive", "display": "summarized"},
+        output_config={"effort": "high"},
         messages=[{"role": "user", "content": prompt}],
     )
 
@@ -152,10 +150,8 @@ Please respond with only the new description text in <new_description> tags, not
         shorten_response = client.messages.create(
             model=model,
             max_tokens=16000,
-            thinking={
-                "type": "enabled",
-                "budget_tokens": 10000,
-            },
+            thinking={"type": "adaptive", "display": "summarized"},
+            output_config={"effort": "high"},
             messages=[
                 {"role": "user", "content": prompt},
                 {"role": "assistant", "content": text},
